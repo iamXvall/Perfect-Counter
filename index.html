@@ -16,13 +16,14 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:var(--bg);color:var(--fg);font-family:var(--font);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 button{font:inherit;color:inherit;cursor:pointer}
 #app{height:100%;display:flex;flex-direction:column}
-#tap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;outline:none;min-height:0}
-#num{font-size:calc(min(34vw,38vh,15rem)*var(--scale));line-height:1;font-variant-numeric:tabular-nums;text-align:center;word-break:break-all;padding:0 1rem}
+#stage{flex:1;display:flex;align-items:center;gap:.4rem;padding:0 1rem;min-height:0}
+#tap{flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;outline:none;min-height:0}
+#num{font-size:calc(min(24vw,38vh,15rem)*var(--scale));line-height:1;font-variant-numeric:tabular-nums;text-align:center;word-break:break-all;padding:0 1rem}
 #lim{margin-top:.6rem;font-size:1.1rem;opacity:.65;min-height:1.5rem}
-#bar{display:flex;gap:.9rem;justify-content:center;padding:1rem 1rem 1.4rem}
-.rb{width:4rem;height:4rem;border-radius:50%;border:2px solid var(--ac);background:transparent;display:grid;place-items:center;font-size:1.7rem;line-height:1;transition:transform .1s}
+#bar{display:flex;gap:1rem;justify-content:center;padding:.5rem 1rem 1.2rem}
+.rb{flex:none;width:clamp(3rem,13vmin,4.5rem);height:clamp(3rem,13vmin,4.5rem);border-radius:50%;border:2px solid var(--ac);background:transparent;display:grid;place-items:center;font-size:1.7rem;line-height:1;transition:transform .1s}
 .rb:active{transform:scale(.92)}
-.rb.fill{background:var(--ac);color:var(--bg)}
+#bar .rb{width:3.2rem;height:3.2rem;font-size:1.5rem}
 .rb svg{width:1.6rem;height:1.6rem}
 :focus-visible{outline:3px solid var(--ac);outline-offset:3px}
 
@@ -67,13 +68,15 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 </head>
 <body>
 <div id="app">
-  <main id="tap" tabindex="0" aria-label="Ketuk untuk menambah hitungan">
-    <div id="num" aria-live="polite">0</div>
-    <div id="lim"></div>
-  </main>
-  <nav id="bar">
+  <div id="stage">
     <button class="rb" id="minus" aria-label="Kurangi">−</button>
-    <button class="rb fill" id="plus" aria-label="Tambah">+</button>
+    <main id="tap" tabindex="0" aria-label="Ketuk untuk menambah hitungan">
+      <div id="num" aria-live="polite">0</div>
+      <div id="lim"></div>
+    </main>
+    <button class="rb" id="plus" aria-label="Tambah">+</button>
+  </div>
+  <nav id="bar">
     <button class="rb" id="rst" aria-label="Reset">↺</button>
     <button class="rb" id="set" aria-label="Pengaturan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </nav>
